@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AccuKnox Django Trainee assignment</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 16px; line-height: 1.55; color: #1b1b1b; }
+    h1 { font-size: 22px; }
+    code { background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+    li { margin-bottom: 10px; }
+    .answer { color: #0a6b2d; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>AccuKnox Django Trainee assignment</h1>
+  <p>Each answer below has a live proof. Open a link to run it and see the numbers.</p>
+  <ol>
+    <li>
+      <b>Q1. Are Django signals synchronous or asynchronous by default?</b>
+      <span class="answer">Synchronous.</span><br>
+      <a href="/q1/">/q1/</a> &mdash; the sender is timed while a receiver sleeps 1 second.
+    </li>
+    <li>
+      <b>Q2. Do Django signals run in the same thread as the caller?</b>
+      <span class="answer">Yes, same thread.</span><br>
+      <a href="/q2/">/q2/</a> &mdash; thread ids of caller and receiver are compared, from the main thread and from a worker thread.
+    </li>
+    <li>
+      <b>Q3. Do Django signals run in the same database transaction as the caller?</b>
+      <span class="answer">Yes, same transaction.</span><br>
+      <a href="/q3/">/q3/</a> &mdash; the receiver raises inside <code>transaction.atomic()</code> and the caller's INSERT is rolled back.
+    </li>
+    <li>
+      <b>Rectangle class.</b><br>
+      <a href="/rectangle/">/rectangle/</a> &mdash; iterating yields <code>{'length': L}</code> then <code>{'width': W}</code>.
+    </li>
+  </ol>
+  <p>Terminal version of all of it: <code>python manage.py prove_signals</code></p>
+</body>
+</html>
